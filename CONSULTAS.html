@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SQL Avanzado</title>
+        <link rel="stylesheet" href="./ddbb.css">
+    </head>
+    <body>
+        <div class="progress-bar" id="progressBar"></div>
+
+        <div class="presentation">
+
+            <!-- SLIDE 1: PORTADA FORMATO CORRECTO -->
+            <div class="slide">
+                <div class="cover-slide">
+                    <div class="logo-container">
+                        <img src="/sustantiva.png" alt="Bootcamp Academy">
+                    </div>
+                    <h1>SQL Avanzado</h1>
+                    <h2 style="color: #f78a42;">Consultas y Joins II</h2>
+
+                    <div style="margin-top: 50px;">
+                        <span class="badge">SELECT Avanzado</span>
+                        <span class="badge">Operadores</span>
+                        <span class="badge">Subconsultas</span>
+                        <span class="badge">CASE WHEN</span>
+                        <span class="badge">HAVING</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: AGENDA -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Agenda</div>
+                    <h1>Lo que veremos hoy</h1>
+                </div>
+                <div class="content">
+                    <h2>Temario de la clase</h2>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                            <h3
+                                style="color: white; margin-top: 0; font-size: 24px;">🔍
+                                Operadores Avanzados</h3>
+                            <ul
+                                style="font-size: 20px; line-height: 2; margin-top: 15px;">
+                                <li>Operador IN (buscar en lista)</li>
+                                <li>Operador BETWEEN (rangos)</li>
+                                <li>LIKE vs ILIKE (búsqueda de texto)</li>
+                                <li>Wildcards: % y _</li>
+                            </ul>
+                        </div>
+
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                            <h3
+                                style="color: white; margin-top: 0; font-size: 24px;">📊
+                                Agregaciones Avanzadas</h3>
+                            <ul
+                                style="font-size: 20px; line-height: 2; margin-top: 15px;">
+                                <li>COUNT avanzado (*, columna, DISTINCT)</li>
+                                <li>Redondeo y formateo de decimales</li>
+                                <li>GROUP BY con múltiples columnas</li>
+                                <li>HAVING vs WHERE</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                            <h3
+                                style="color: white; margin-top: 0; font-size: 24px;">🎯
+                                Subconsultas</h3>
+                            <ul
+                                style="font-size: 20px; line-height: 2; margin-top: 15px;">
+                                <li>Concepto de query dentro de query</li>
+                                <li>Subconsultas en WHERE</li>
+                                <li>Subconsultas en SELECT</li>
+                                <li>Ejercicios prácticos</li>
+                            </ul>
+                        </div>
+
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none;">
+                            <h3
+                                style="color: white; margin-top: 0; font-size: 24px;">⚡
+                                CASE WHEN</h3>
+                            <ul
+                                style="font-size: 20px; line-height: 2; margin-top: 15px;">
+                                <li>Condicionales en SQL (if/else)</li>
+                                <li>Sintaxis CASE WHEN THEN ELSE</li>
+                                <li>Clasificación de datos</li>
+                                <li>Ejercicio integrador final</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 40px;">
+                        <h3
+                            style="color: white; margin-top: 0; font-size: 24px;">🎯
+                            Objetivo de la clase</h3>
+                        <p
+                            style="color: white; font-size: 22px; margin: 15px 0 0 0;">
+                            Al finalizar esta clase podrás escribir consultas
+                            SQL complejas combinando operadores avanzados,
+                            subconsultas y lógica condicional para extraer
+                            información precisa de bases de datos relacionales.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">2</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: REPASO CLASE ANTERIOR -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Repaso</div>
+                    <h1>Lo que vimos la clase anterior</h1>
+                </div>
+                <div class="content">
+                    <h2>Conceptos fundamentales de la Clase Anterior</h2>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">SELECT
+                                y WHERE</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Consulta básica con filtro</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio, stock</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio > 500000;</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">INNER
+                                JOIN</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Unir tablas relacionadas</span>
+<span class="code-line"><span class="code-tag">SELECT</span> p.nombre, c.nombre</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos p</span>
+<span class="code-line"><span class="code-tag">INNER JOIN</span> categorias c</span>
+<span class="code-line">  <span class="code-tag">ON</span> p.categoria_id = c.id;</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">LEFT
+                                JOIN</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Todos los clientes (con o sin pedidos)</span>
+<span class="code-line"><span class="code-tag">SELECT</span> c.nombre, p.id</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes c</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> pedidos p</span>
+<span class="code-line">  <span class="code-tag">ON</span> c.id = p.cliente_id;</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">GROUP
+                                BY y ORDER BY</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Agrupar y ordenar</span>
+<span class="code-line"><span class="code-tag">SELECT</span> categoria_id, </span>
+<span class="code-line">       <span class="code-tag">COUNT</span>(*) <span class="code-tag">AS</span> total</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> total <span class="code-tag">DESC</span>;</span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Funciones de Agregación
+                            Básicas</h3>
+                        <div class="two-columns" style="margin-top: 15px;">
+                            <div>
+                                <ul
+                                    style="font-size: 20px; line-height: 1.8; margin: 0;">
+                                    <li><strong>COUNT(*):</strong> Contar
+                                        filas</li>
+                                    <li><strong>SUM(columna):</strong> Sumar
+                                        valores</li>
+                                    <li><strong>AVG(columna):</strong> Calcular
+                                        promedio</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <ul
+                                    style="font-size: 20px; line-height: 1.8; margin: 0;">
+                                    <li><strong>MIN(columna):</strong> Valor
+                                        mínimo</li>
+                                    <li><strong>MAX(columna):</strong> Valor
+                                        máximo</li>
+                                    <li><strong>||:</strong> Concatenar
+                                        textos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Hoy profundizaremos en estos
+                            conceptos</h3>
+                        <p style="font-size: 20px; margin: 10px 0 0 0;">
+                            Agregaremos nuevos operadores, filtros avanzados,
+                            subconsultas y lógica condicional
+                            para crear consultas más poderosas y flexibles.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">3</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: OPERADOR IN -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Operadores Avanzados</div>
+                    <h1>Operador IN</h1>
+                </div>
+                <div class="content">
+                    <h2>Buscar valores dentro de una lista</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">¿Qué hace el
+                            operador IN?</h3>
+                        <p
+                            style="color: white; font-size: 22px; line-height: 1.8; margin: 15px 0;">
+                            Permite buscar registros donde una columna coincida
+                            con <strong>cualquiera de los valores</strong>
+                            de una lista específica. Es como hacer múltiples
+                            comparaciones con OR, pero más simple.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Sintaxis</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> columnas</span>
+<span class="code-line"><span class="code-tag">FROM</span> tabla</span>
+<span class="code-line"><span class="code-tag">WHERE</span> columna <span class="code-tag">IN</span> (valor1, valor2, valor3);</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Sin
+                                usar IN (forma larga)</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Forma complicada con OR</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado = <span class="code-value">'PENDIENTE'</span></span>
+<span class="code-line">   <span class="code-tag">OR</span> estado = <span class="code-value">'PROCESANDO'</span></span>
+<span class="code-line">   <span class="code-tag">OR</span> estado = <span class="code-value">'ENVIADO'</span>;</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Ejemplo
+                                práctico</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Pedidos pendientes, procesando o enviados</span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, cliente_id, estado, total</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> estado <span class="code-tag">IN</span> (</span>
+<span class="code-line">    <span class="code-value">'PENDIENTE'</span>, </span>
+<span class="code-line">    <span class="code-value">'PROCESANDO'</span>, </span>
+<span class="code-line">    <span class="code-value">'ENVIADO'</span></span>
+<span class="code-line">);</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Con
+                                números</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Productos de categorías específicas</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio, categoria_id</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> categoria_id <span class="code-tag">IN</span> (1, 3, 4);</span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Más ejemplos con IN</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Métodos de pago específicos</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> pedidos </span>
+<span class="code-line"><span class="code-tag">WHERE</span> metodo_pago <span class="code-tag">IN</span> (<span class="code-value">'TARJETA_CREDITO'</span>, <span class="code-value">'TARJETA_DEBITO'</span>);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Clientes de ciudades específicas</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, ciudad <span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> ciudad <span class="code-tag">IN</span> (<span class="code-value">'Santiago'</span>, <span class="code-value">'Providencia'</span>, <span class="code-value">'Las Condes'</span>);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Productos específicos por ID</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> id <span class="code-tag">IN</span> (1, 5, 10, 15, 20);</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante</h3>
+                        <p style="font-size: 20px; margin: 10px 0 0 0;">
+                            <strong>IN busca valores EXACTOS.</strong> No es lo
+                            mismo que BETWEEN (que busca rangos).
+                            Si quieres buscar entre $500.000 y $900.000, NO uses
+                            IN, usa BETWEEN.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">4</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: OPERADOR BETWEEN -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Operadores Avanzados</div>
+                    <h1>Operador BETWEEN</h1>
+                </div>
+                <div class="content">
+                    <h2>Buscar valores dentro de un rango</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">¿Qué hace el
+                            operador BETWEEN?</h3>
+                        <p
+                            style="color: white; font-size: 22px; line-height: 1.8; margin: 15px 0;">
+                            Permite buscar registros donde una columna esté
+                            <strong>dentro de un rango</strong> de valores
+                            (incluyendo los extremos). Es equivalente a usar
+                            <code
+                                style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px;">>=</code>
+                            y <code
+                                style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px;"><=</code>
+                            juntos.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Sintaxis</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> columnas</span>
+<span class="code-line"><span class="code-tag">FROM</span> tabla</span>
+<span class="code-line"><span class="code-tag">WHERE</span> columna <span class="code-tag">BETWEEN</span> valor_min <span class="code-tag">AND</span> valor_max;</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Equivalente
+                                sin BETWEEN</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Forma larga</span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio >= 100000 </span>
+<span class="code-line">  <span class="code-tag">AND</span> precio <= 500000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Forma corta con BETWEEN</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio <span class="code-tag">BETWEEN</span> 100000 <span class="code-tag">AND</span> 500000;</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Ejemplo
+                                con precios</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Productos entre $100.000 y $500.000</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio, stock</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio <span class="code-tag">BETWEEN</span> 100000 <span class="code-tag">AND</span> 500000</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> precio;</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Ejemplo
+                                con fechas</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Pedidos del mes de abril 2026</span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, cliente_id, fecha_pedido, total</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> fecha_pedido <span class="code-tag">BETWEEN</span> </span>
+<span class="code-line">      <span class="code-value">'2026-04-01'</span> <span class="code-tag">AND</span> <span class="code-value">'2026-04-30'</span>;</span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Más ejemplos con BETWEEN</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Productos con stock entre 5 y 20 unidades</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, stock <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> stock <span class="code-tag">BETWEEN</span> 5 <span class="code-tag">AND</span> 20;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Pedidos con total entre 1 y 2 millones</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, total <span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> total <span class="code-tag">BETWEEN</span> 1000000 <span class="code-tag">AND</span> 2000000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Clientes registrados en el primer trimestre 2026</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, fecha_registro <span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> fecha_registro <span class="code-tag">BETWEEN</span> <span class="code-value">'2026-01-01'</span> <span class="code-tag">AND</span> <span class="code-value">'2026-03-31'</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Importante: BETWEEN es
+                            inclusivo</h3>
+                        <p style="font-size: 20px; margin: 10px 0 0 0;">
+                            <strong>BETWEEN 100 AND 500</strong> incluye tanto
+                            el 100 como el 500. Es equivalente a
+                            <code>WHERE valor >= 100 AND valor <= 500</code>
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">5</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: QUIZ 1 - FORMATO CORRECTO -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Evaluación</div>
+                    <h1>Pregunta 1</h1>
+                </div>
+                <div class="content">
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; min-height: 500px;">
+                        <div style="max-width: 900px; width: 100%;">
+
+                            <div class="card" style="padding: 40px;">
+                                <h2
+                                    style="color: var(--color-primary); font-size: 28px; margin-top: 0;">
+                                    ¿Cuál operador usarías para buscar productos
+                                    con precios de exactamente $100.000,
+                                    $300.000 o $500.000?
+                                </h2>
+
+                                <div style="margin-top: 40px;">
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q1')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>A)</strong>
+                                            BETWEEN 100000 AND 500000</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - BETWEEN busca rangos,
+                                            no valores exactos</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, true, 'resp-q1')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>B)</strong>
+                                            IN (100000, 300000, 500000)</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #28a745; font-weight: bold;">✓
+                                            Correcto - IN busca valores exactos
+                                            de una lista</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q1')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>C)</strong>
+                                            LIKE '%100000%'</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - LIKE es para texto, no
+                                            números</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q1')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>D)</strong>
+                                            >= 100000 AND <= 500000</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - Esto trae todos los
+                                            valores del rango</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="respuesta-oculta" id="resp-q1"
+                                style="margin-top: 30px;">
+                                <div class="success-box">
+                                    <h3 style="margin-top: 0;">Explicación</h3>
+                                    <p style="font-size: 18px; margin: 0;">
+                                        La respuesta correcta es <strong>B) IN
+                                            (100000, 300000, 500000)</strong>
+                                        <br><br>
+                                        <strong>¿Por qué?</strong><br>
+                                        • <strong>IN</strong> busca valores
+                                        EXACTOS de una lista<br>
+                                        • <strong>BETWEEN</strong> busca un
+                                        RANGO continuo (traería todos los
+                                        valores entre 100.000 y 500.000, como
+                                        150.000, 250.000, etc.)<br>
+                                        • La opción D también traería todos los
+                                        valores del rango, no solo los
+                                        específicos<br>
+                                        • LIKE es para búsqueda de texto, no
+                                        para comparaciones numéricas
+                                        <br><br>
+                                        <strong>Regla de Oro:</strong><br>
+                                        <code>IN</code> → Valores específicos de
+                                        una lista<br>
+                                        <code>BETWEEN</code> → Rango continuo de
+                                        valores
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">6</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: LIKE VS ILIKE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Operadores Avanzados</div>
+                    <h1>LIKE vs ILIKE</h1>
+                </div>
+                <div class="content">
+                    <h2>Búsqueda de patrones en texto</h2>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                            <h3 style="color: white; margin-top: 0;">LIKE
+                                (Case-Sensitive)</h3>
+                            <p
+                                style="color: white; font-size: 18px; line-height: 1.8;">
+                                Distingue entre MAYÚSCULAS y minúsculas
+                            </p>
+                            <div class="code-block"
+                                style="margin-top: 15px; background: rgba(0,0,0,0.3);">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">LIKE</span> <span class="code-value">'Laptop%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Encuentra: "Laptop HP"</span></span>
+<span class="code-line"><span class="code-comment">-- NO encuentra: "laptop HP"</span></span></code></pre>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                            <h3 style="color: white; margin-top: 0;">ILIKE
+                                (Case-Insensitive)</h3>
+                            <p
+                                style="color: white; font-size: 18px; line-height: 1.8;">
+                                NO distingue mayúsculas/minúsculas
+                            </p>
+                            <div class="code-block"
+                                style="margin-top: 15px; background: rgba(0,0,0,0.3);">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> * <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'laptop%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Encuentra: "Laptop HP"</span></span>
+<span class="code-line"><span class="code-comment">-- Encuentra: "laptop HP"</span></span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Wildcards (Comodines)</h3>
+                        <div class="two-columns" style="margin-top: 15px;">
+                            <div>
+                                <h4
+                                    style="color: var(--color-primary); margin-top: 0;">%
+                                    (Porcentaje)</h4>
+                                <p style="font-size: 18px; margin: 10px 0;">
+                                    Representa <strong>cero o más
+                                        caracteres</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Empieza con "laptop"</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'laptop%'</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Termina con "hp"</span></span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%hp'</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Contiene "mouse"</span></span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%mouse%'</span></span></code></pre>
+                                </div>
+                            </div>
+                            <div>
+                                <h4
+                                    style="color: var(--color-primary); margin-top: 0;">_
+                                    (Guión bajo)</h4>
+                                <p style="font-size: 18px; margin: 10px 0;">
+                                    Representa <strong>exactamente 1
+                                        carácter</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Nombres de 5 letras</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'_____'</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Empieza con M + 4 letras más</span></span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'M____'</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- P + cualquier letra + dro</span></span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'P_dro'</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>ILIKE es más lento que LIKE</strong> porque
+                            debe comparar sin importar mayúsculas/minúsculas.
+                            Úsalo cuando realmente lo necesites (búsquedas de
+                            usuarios, formularios web).
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">7</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: EJEMPLOS LIKE/ILIKE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Operadores Avanzados</div>
+                    <h1>Ejemplos Prácticos LIKE/ILIKE</h1>
+                </div>
+                <div class="content">
+                    <h2>Casos de uso reales</h2>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Búsqueda
+                                de productos</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Productos que contienen "laptop"</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%laptop%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Productos que empiezan con "mouse"</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'mouse%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Productos que terminan con "pro"</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'%pro'</span>;</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Búsqueda
+                                de clientes</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Clientes con nombre "pedro"</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, email</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'pedro'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Emails de Gmail</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, email</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> email <span class="code-tag">ILIKE</span> <span class="code-value">'%@gmail.com'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Ciudades que contienen "sant"</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, ciudad</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> ciudad <span class="code-tag">ILIKE</span> <span class="code-value">'%sant%'</span>;</span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Combinando wildcards</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- RUT que empieza con 1 y termina con cualquier dígito + guión + número</span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, rut <span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> rut <span class="code-tag">LIKE</span> <span class="code-value">'1%-%'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Productos con exactamente "MacBook" seguido de espacio y cualquier cosa</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre <span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> nombre <span class="code-tag">ILIKE</span> <span class="code-value">'macbook %'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Teléfonos que empiezan con +56 9</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, telefono <span class="code-tag">FROM</span> clientes</span>
+<span class="code-line"><span class="code-tag">WHERE</span> telefono <span class="code-tag">LIKE</span> <span class="code-value">'+56 9%'</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Tip de rendimiento</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>'%texto%'</strong> (texto en el medio) es
+                            MÁS LENTO que <strong>'texto%'</strong> (al inicio)
+                            porque no puede usar índices eficientemente.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">8</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: EJERCICIO 1 - OPERADORES -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Práctico 1</div>
+                    <h1>Operadores IN, BETWEEN e ILIKE</h1>
+                </div>
+                <div class="content">
+                    <h2>Practica lo aprendido</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">Objetivo del
+                            Ejercicio</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Escribir consultas SQL usando los operadores IN,
+                            BETWEEN e ILIKE para filtrar datos de la base de
+                            datos de la tienda tecnológica.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 1: Usar operador
+                            IN</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Mostrar todos los pedidos
+                            que fueron pagados con TARJETA_CREDITO,
+                            TARJETA_DEBITO o TRANSFERENCIA
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong> id, cliente_id,
+                            metodo_pago, total, estado
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa la tabla <code>pedidos</code></li>
+                            <li>El operador IN lleva paréntesis: <code>IN
+                                    (valor1, valor2, valor3)</code></li>
+                            <li>Los valores de texto van entre comillas
+                                simples</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 2: Usar operador
+                            BETWEEN</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Mostrar productos con
+                            precio entre $200.000 y $800.000
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong> nombre, precio,
+                            stock, categoria_id
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Ordenar:</strong> Por precio ascendente
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Sintaxis: <code>WHERE columna BETWEEN min AND
+                                    max</code></li>
+                            <li>BETWEEN incluye los valores extremos (200000 y
+                                800000)</li>
+                            <li>Para ordenar usa <code>ORDER BY precio
+                                    ASC</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 3: Usar operador
+                            ILIKE</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Buscar todos los
+                            productos que contengan la palabra "gamer" en su
+                            nombre (sin importar mayúsculas/minúsculas)
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong> nombre, precio,
+                            stock
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Usa ILIKE en lugar de LIKE para ignorar
+                                mayúsculas</li>
+                            <li>Para buscar texto que contenga una palabra usa:
+                                <code>'%palabra%'</code></li>
+                            <li>El % al inicio y al final busca en cualquier
+                                posición</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">9</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: COUNT AVANZADO -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Agregaciones Avanzadas</div>
+                    <h1>COUNT Avanzado</h1>
+                </div>
+                <div class="content">
+                    <h2>Tres formas diferentes de contar</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">¿Cuál es la
+                            diferencia?</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            COUNT tiene tres variantes que dan resultados
+                            diferentes dependiendo de los datos NULL y
+                            duplicados.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0;">COUNT(*)</h3>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 1.8;">
+                                    Cuenta <strong>TODAS las filas</strong><br>
+                                    (incluyendo NULL)
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 15px; background: rgba(0,0,0,0.3);">
+                                    <pre><code class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">COUNT</span>(*) </span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Resultado: 10</span></span>
+<span class="code-line"><span class="code-comment">-- (todos los clientes)</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none; margin-top: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">COUNT(DISTINCT
+                                    columna)</h3>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 1.8;">
+                                    Cuenta <strong>valores únicos</strong><br>
+                                    (ignora NULL y duplicados)
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 15px; background: rgba(0,0,0,0.3);">
+                                    <pre><code class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">COUNT</span>(<span class="code-tag">DISTINCT</span> ciudad) </span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Resultado: 6</span></span>
+<span class="code-line"><span class="code-comment">-- (ciudades únicas)</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0;">COUNT(columna)</h3>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 1.8;">
+                                    Cuenta <strong>valores NO NULL</strong><br>
+                                    (ignora NULL, cuenta duplicados)
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 15px; background: rgba(0,0,0,0.3);">
+                                    <pre><code class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">COUNT</span>(telefono) </span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Resultado: 10</span></span>
+<span class="code-line"><span class="code-comment">-- (solo si todos tienen teléfono)</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="note-box" style="margin-top: 20px;">
+                                <h3 style="margin-top: 0;">Ejemplo
+                                    comparativo</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Contar pedidos por cliente</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(*) <span class="code-tag">AS</span> total_clientes,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(telefono) <span class="code-tag">AS</span> con_telefono,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(<span class="code-tag">DISTINCT</span> ciudad) <span class="code-tag">AS</span> ciudades</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes;</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejemplo práctico con LEFT
+                            JOIN</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Contar clientes y sus pedidos</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(*) <span class="code-tag">AS</span> total_filas,           <span class="code-comment">-- Cuenta todas las filas del JOIN</span></span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> total_pedidos      <span class="code-comment">-- Cuenta solo pedidos (ignora NULL)</span></span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes c</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> pedidos p <span class="code-tag">ON</span> c.id = p.cliente_id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">10</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: REDONDEO Y FORMATEO -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Agregaciones Avanzadas</div>
+                    <h1>Redondeo y Formateo de Decimales</h1>
+                </div>
+                <div class="content">
+                    <h2>Controlar la precisión de los números</h2>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">::DECIMAL(10,2)</h3>
+                            <p style="font-size: 18px;">Convierte y redondea a
+                                formato decimal con 2 decimales</p>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Sin formatear</span>
+<span class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(precio) <span class="code-tag">FROM</span> productos;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: 234567.89123456</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con formateo</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(precio)::<span class="code-tag">DECIMAL</span>(10,2) </span>
+<span class="code-line"><span class="code-tag">FROM</span> productos;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: 234567.89</span></span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">ROUND(numero,
+                                decimales)</h3>
+                            <p style="font-size: 18px;">Redondea a la cantidad
+                                de decimales especificada</p>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">ROUND</span>(<span class="code-tag">AVG</span>(precio), 2) </span>
+<span class="code-line"><span class="code-tag">FROM</span> productos;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: 234567.89</span></span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">COALESCE(valor,
+                                alternativa)</h3>
+                            <p style="font-size: 18px;">Reemplaza NULL con un
+                                valor por defecto</p>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Sin COALESCE</span>
+<span class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">SUM</span>(total) <span class="code-tag">FROM</span> pedidos;</span>
+<span class="code-line"><span class="code-comment">-- Si no hay pedidos: NULL</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con COALESCE</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">COALESCE</span>(<span class="code-tag">SUM</span>(total), 0) </span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos;</span>
+<span class="code-line"><span class="code-comment">-- Si no hay pedidos: 0</span></span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">TO_CHAR
+                                (Formateo avanzado)</h3>
+                            <p style="font-size: 18px;">Convierte números a
+                                texto con formato</p>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    TO_CHAR(total, <span class="code-value">'$999,999,999'</span>) </span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos;</span>
+<span class="code-line"><span class="code-comment">-- Resultado: $1,599,980</span></span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejemplo completo: Reporte de
+                            ventas</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> total_productos,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(dp.cantidad) <span class="code-tag">AS</span> unidades_vendidas,</span>
+<span class="code-line">    <span class="code-tag">COALESCE</span>(<span class="code-tag">SUM</span>(dp.subtotal), 0)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> total_ventas,</span>
+<span class="code-line">    <span class="code-tag">ROUND</span>(<span class="code-tag">AVG</span>(dp.precio_unitario), 2) <span class="code-tag">AS</span> precio_promedio</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> productos p <span class="code-tag">ON</span> c.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">LEFT JOIN</span> detalle_pedido dp <span class="code-tag">ON</span> p.id = dp.producto_id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> total_ventas <span class="code-tag">DESC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Buenas prácticas</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            • Siempre redondea resultados financieros a 2
+                            decimales<br>
+                            • Usa COALESCE para evitar NULL en reportes<br>
+                            • El formato ::DECIMAL es más rápido que ROUND en
+                            PostgreSQL
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">11</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 12: GROUP BY MÚLTIPLE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Agregaciones Avanzadas</div>
+                    <h1>GROUP BY con Múltiples Columnas</h1>
+                </div>
+                <div class="content">
+                    <h2>Agrupar por más de un criterio</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">¿Cuándo usar
+                            múltiples columnas?</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Cuando necesitas agrupar datos por <strong>más de un
+                                criterio</strong> simultáneamente.
+                            Por ejemplo: ventas por categoría Y por ciudad, o
+                            pedidos por estado Y por método de pago.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">GROUP
+                                BY simple (1 columna)</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Ventas por categoría</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> productos</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> productos p </span>
+<span class="code-line">  <span class="code-tag">ON</span> c.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Resultado:</span></span>
+<span class="code-line"><span class="code-comment">-- Computación: 20</span></span>
+<span class="code-line"><span class="code-comment">-- Gaming: 15</span></span>
+<span class="code-line"><span class="code-comment">-- Audio: 15</span></span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">GROUP
+                                BY múltiple (2+ columnas)</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment">-- Pedidos por estado Y método de pago</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    estado,</span>
+<span class="code-line">    metodo_pago,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(*) <span class="code-tag">AS</span> cantidad,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(total)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> monto</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> estado, metodo_pago</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> estado, metodo_pago;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Resultado:</span></span>
+<span class="code-line"><span class="code-comment">-- ENTREGADO + CREDITO: 4</span></span>
+<span class="code-line"><span class="code-comment">-- ENTREGADO + DEBITO: 3</span></span>
+<span class="code-line"><span class="code-comment">-- PENDIENTE + CREDITO: 2</span></span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Ejemplo avanzado: Ventas por
+                            categoría, ciudad y mes</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    cat.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    cl.ciudad,</span>
+<span class="code-line">    <span class="code-tag">TO_CHAR</span>(pe.fecha_pedido, <span class="code-value">'YYYY-MM'</span>) <span class="code-tag">AS</span> mes,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(<span class="code-tag">DISTINCT</span> pe.id) <span class="code-tag">AS</span> pedidos,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(dp.cantidad) <span class="code-tag">AS</span> unidades,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(dp.subtotal)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> total</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias cat</span>
+<span class="code-line"><span class="code-tag">JOIN</span> productos p <span class="code-tag">ON</span> cat.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">JOIN</span> detalle_pedido dp <span class="code-tag">ON</span> p.id = dp.producto_id</span>
+<span class="code-line"><span class="code-tag">JOIN</span> pedidos pe <span class="code-tag">ON</span> dp.pedido_id = pe.id</span>
+<span class="code-line"><span class="code-tag">JOIN</span> clientes cl <span class="code-tag">ON</span> pe.cliente_id = cl.id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> cat.nombre, cl.ciudad, <span class="code-tag">TO_CHAR</span>(pe.fecha_pedido, <span class="code-value">'YYYY-MM'</span>)</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> mes, categoria, ciudad;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Regla importante</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>Toda columna en SELECT que NO use función de
+                                agregación (COUNT, SUM, AVG, etc.)
+                                DEBE estar en GROUP BY.</strong>
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">12</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 13: QUIZ 2 - AGREGACIONES -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Evaluación</div>
+                    <h1>Pregunta 2</h1>
+                </div>
+                <div class="content">
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; min-height: 500px;">
+                        <div style="max-width: 900px; width: 100%;">
+
+                            <div class="card" style="padding: 40px;">
+                                <h2
+                                    style="color: var(--color-primary); font-size: 28px; margin-top: 0;">
+                                    ¿Qué devuelve COUNT(*) en una tabla
+                                    completamente vacía?
+                                </h2>
+
+                                <div style="margin-top: 40px;">
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, true, 'resp-q2')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>A)</strong>
+                                            0 (cero)</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #28a745; font-weight: bold;">✓
+                                            Correcto - Cuenta 0 filas</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q2')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>B)</strong>
+                                            NULL</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - COUNT siempre devuelve
+                                            número</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q2')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>C)</strong>
+                                            Error</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - No genera error</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q2')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>D)</strong>
+                                            1 (uno)</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - No hay filas que
+                                            contar</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="respuesta-oculta" id="resp-q2"
+                                style="margin-top: 30px;">
+                                <div class="success-box">
+                                    <h3 style="margin-top: 0;">Explicación</h3>
+                                    <p style="font-size: 18px; margin: 0;">
+                                        La respuesta correcta es <strong>A) 0
+                                            (cero)</strong>
+                                        <br><br>
+                                        <strong>¿Por qué?</strong><br>
+                                        • COUNT(*) cuenta todas las filas de una
+                                        tabla<br>
+                                        • Si la tabla está vacía, no hay filas,
+                                        entonces devuelve 0<br>
+                                        • COUNT siempre devuelve un número,
+                                        nunca NULL<br>
+                                        • Es la única función de agregación que
+                                        puede devolver 0
+                                        <br><br>
+                                        <strong>Comparación:</strong><br>
+                                        • COUNT(*) en tabla vacía → 0<br>
+                                        • SUM(columna) en tabla vacía → NULL<br>
+                                        • AVG(columna) en tabla vacía → NULL<br>
+                                        • MAX(columna) en tabla vacía → NULL
+                                        <br><br>
+                                        <strong>Por eso usamos
+                                            COALESCE:</strong><br>
+                                        <code>SELECT COALESCE(SUM(total), 0)
+                                            FROM pedidos;</code><br>
+                                        Para convertir NULL en 0 cuando no hay
+                                        datos.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">13</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 14: WHERE VS HAVING -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Filtros Avanzados</div>
+                    <h1>WHERE vs HAVING</h1>
+                </div>
+                <div class="content">
+                    <h2>¿Cuándo usar cada uno?</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">La diferencia
+                            clave</h3>
+                        <p
+                            style="color: white; font-size: 22px; line-height: 1.8; margin: 15px 0;">
+                            <strong>WHERE</strong> filtra filas ANTES de
+                            agrupar<br>
+                            <strong>HAVING</strong> filtra grupos DESPUÉS de
+                            agrupar
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                            <h3 style="color: white; margin-top: 0;">WHERE</h3>
+                            <ul
+                                style="color: white; font-size: 18px; line-height: 1.8; margin-top: 15px;">
+                                <li>Filtra <strong>antes</strong> de GROUP
+                                    BY</li>
+                                <li>Trabaja con <strong>filas
+                                        individuales</strong></li>
+                                <li>NO puede usar funciones de agregación</li>
+                                <li>Más eficiente (menos datos a procesar)</li>
+                            </ul>
+                            <div class="code-block"
+                                style="margin-top: 20px; background: rgba(0,0,0,0.3);">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio > 500000</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id;</span></code></pre>
+                            </div>
+                            <p
+                                style="color: white; font-size: 16px; margin-top: 10px;">
+                                ↑ Filtra productos caros, LUEGO agrupa
+                            </p>
+                        </div>
+
+                        <div class="card"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                            <h3 style="color: white; margin-top: 0;">HAVING</h3>
+                            <ul
+                                style="color: white; font-size: 18px; line-height: 1.8; margin-top: 15px;">
+                                <li>Filtra <strong>después</strong> de GROUP
+                                    BY</li>
+                                <li>Trabaja con <strong>grupos/resultados
+                                        agregados</strong></li>
+                                <li>SÍ puede usar funciones de agregación</li>
+                                <li>Se ejecuta al final</li>
+                            </ul>
+                            <div class="code-block"
+                                style="margin-top: 20px; background: rgba(0,0,0,0.3);">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">COUNT</span>(*) > 10;</span></code></pre>
+                            </div>
+                            <p
+                                style="color: white; font-size: 16px; margin-top: 10px;">
+                                ↑ Agrupa primero, LUEGO filtra categorías con
+                                >10 productos
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Orden de ejecución SQL</h3>
+                        <div
+                            style="background: #2d2d2d; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                            <p
+                                style="font-size: 20px; color: white; margin: 0; line-height: 2;">
+                                <strong>1.</strong> FROM (tablas)<br>
+                                <strong>2.</strong> JOIN (unir tablas)<br>
+                                <strong>3.</strong> WHERE (filtrar filas) ← Aquí
+                                se ejecuta WHERE<br>
+                                <strong>4.</strong> GROUP BY (agrupar)<br>
+                                <strong>5.</strong> HAVING (filtrar grupos) ←
+                                Aquí se ejecuta HAVING<br>
+                                <strong>6.</strong> SELECT (seleccionar
+                                columnas)<br>
+                                <strong>7.</strong> ORDER BY (ordenar
+                                resultados)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Regla simple</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            <strong>¿Usas COUNT, SUM, AVG, MAX, MIN en la
+                                condición?</strong><br>
+                            → Sí = usa HAVING<br>
+                            → No = usa WHERE
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">14</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 15: EJEMPLOS WHERE VS HAVING -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Filtros Avanzados</div>
+                    <h1>Ejemplos Prácticos WHERE vs HAVING</h1>
+                </div>
+                <div class="content">
+                    <h2>Comparación lado a lado</h2>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Caso 1: Productos caros por
+                            categoría</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- CORRECTO: Usar WHERE (filtra filas individuales)</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> productos_caros</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> productos p <span class="code-tag">ON</span> c.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">WHERE</span> p.precio > 500000  <span class="code-comment">← Filtra productos ANTES de agrupar</span></span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Caso 2: Categorías con muchos
+                            productos</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- CORRECTO: Usar HAVING (filtra grupos)</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> total_productos</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> productos p <span class="code-tag">ON</span> c.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">COUNT</span>(p.id) > 10;  <span class="code-comment">← Filtra categorías DESPUÉS de agrupar</span></span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Caso 3: Combinando WHERE y
+                            HAVING</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Categorías con más de 5 productos activos y caros</span>
+<span class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre <span class="code-tag">AS</span> categoria,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> productos,</span>
+<span class="code-line">    <span class="code-tag">AVG</span>(p.precio)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> precio_promedio</span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> productos p <span class="code-tag">ON</span> c.id = p.categoria_id</span>
+<span class="code-line"><span class="code-tag">WHERE</span> p.precio > 500000        <span class="code-comment">← Primero: filtra productos caros</span></span>
+<span class="code-line">  <span class="code-tag">AND</span> p.activo = <span class="code-value">TRUE</span>          <span class="code-comment">← y activos</span></span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">COUNT</span>(p.id) > 5;      <span class="code-comment">← Luego: solo categorías con >5 productos</span></span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">❌ Error común</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- INCORRECTO: Usar función de agregación en WHERE</span>
+<span class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> <span class="code-tag">COUNT</span>(*) > 10  <span class="code-comment">← ERROR!</span></span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- CORRECTO: Usar HAVING para funciones de agregación</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> categoria_id, <span class="code-tag">COUNT</span>(*)</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> categoria_id</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">COUNT</span>(*) > 10;  <span class="code-comment">← CORRECTO!</span></span></code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">15</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 16: EJERCICIO 2 - HAVING -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Práctico 2</div>
+                    <h1>Usando HAVING con Agregaciones</h1>
+                </div>
+                <div class="content">
+                    <h2>Practica filtros después de agrupar</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">Objetivo del
+                            Ejercicio</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Escribir consultas SQL que usen HAVING para filtrar
+                            resultados agregados.
+                            Recuerda: HAVING se usa DESPUÉS de GROUP BY para
+                            filtrar grupos.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 1: Clientes VIP
+                            (alto gasto)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Mostrar solo los clientes
+                            que han gastado más de $2.000.000 en total
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>nombre completo del cliente (nombre + apellido
+                                concatenados)</li>
+                            <li>email</li>
+                            <li>cantidad de pedidos realizados</li>
+                            <li>total gastado (suma de todos sus pedidos,
+                                redondeado a 2 decimales)</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Ordenar:</strong> Por total gastado
+                            descendente (los que más gastan primero)
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Une las tablas <code>clientes</code> y
+                                <code>pedidos</code></li>
+                            <li>Usa <code>SUM(pedidos.total)</code> para
+                                calcular el total gastado</li>
+                            <li>Usa <code>COUNT(pedidos.id)</code> para contar
+                                pedidos</li>
+                            <li>Agrupa por los campos del cliente</li>
+                            <li>Filtra con <code>HAVING SUM(pedidos.total) >
+                                    2000000</code></li>
+                            <li>Para concatenar: <code>nombre || ' ' ||
+                                    apellido</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 2: Categorías
+                            populares</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Mostrar solo las
+                            categorías que tienen 15 o más productos registrados
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>nombre de la categoría</li>
+                            <li>cantidad de productos en esa categoría</li>
+                            <li>precio promedio de los productos (redondeado a 2
+                                decimales)</li>
+                            <li>stock total disponible (suma del stock de todos
+                                los productos)</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Ordenar:</strong> Por cantidad de productos
+                            descendente
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Une las tablas <code>categorias</code> y
+                                <code>productos</code></li>
+                            <li>Usa <code>COUNT(productos.id)</code> para contar
+                                productos</li>
+                            <li>Usa <code>AVG(precio)::DECIMAL(10,2)</code> para
+                                el promedio</li>
+                            <li>Usa <code>SUM(stock)</code> para el stock
+                                total</li>
+                            <li>Agrupa por <code>categorias.nombre</code></li>
+                            <li>Filtra con <code>HAVING COUNT(productos.id) >=
+                                    15</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Recuerda</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            HAVING siempre va DESPUÉS de GROUP BY. Si intentas
+                            usar funciones de agregación
+                            (COUNT, SUM, AVG) en WHERE, te dará error.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">16</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 17: SUBCONSULTAS - CONCEPTO -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Subconsultas</div>
+                    <h1>¿Qué son las Subconsultas?</h1>
+                </div>
+                <div class="content">
+                    <h2>Query dentro de otra query</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">Definición</h3>
+                        <p
+                            style="color: white; font-size: 22px; line-height: 1.8; margin: 15px 0;">
+                            Una <strong>subconsulta</strong> (o subquery) es una
+                            consulta SQL que se ejecuta
+                            <strong>dentro de otra consulta</strong>. La
+                            subconsulta interna se ejecuta primero,
+                            y su resultado se usa en la consulta externa.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">¿Dónde
+                                se pueden usar?</h3>
+                            <div class="card" style="margin-top: 15px;">
+                                <h4
+                                    style="color: var(--color-primary); margin-top: 0;">1.
+                                    En WHERE</h4>
+                                <p style="font-size: 16px; margin: 10px 0;">
+                                    Para comparar con un valor calculado
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">SELECT</span> nombre, precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio > (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(precio) </span>
+<span class="code-line">    <span class="code-tag">FROM</span> productos</span>
+<span class="code-line">);</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card" style="margin-top: 20px;">
+                                <h4
+                                    style="color: var(--color-primary); margin-top: 0;">2.
+                                    En SELECT</h4>
+                                <p style="font-size: 16px; margin: 10px 0;">
+                                    Para calcular valores por cada fila
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    nombre,</span>
+<span class="code-line">    precio,</span>
+<span class="code-line">    (<span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(precio) </span>
+<span class="code-line">     <span class="code-tag">FROM</span> productos) <span class="code-tag">AS</span> promedio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos;</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Diagrama
+                                de ejecución</h3>
+                            <div
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px;">
+                                <p
+                                    style="font-size: 18px; margin: 0; line-height: 2;">
+                                    <strong style="color: #f78a42;">Paso
+                                        1:</strong> Se ejecuta la subconsulta
+                                    interna<br>
+                                    <code
+                                        style="background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 4px;">SELECT
+                                        AVG(precio) FROM productos</code><br>
+                                    <strong>Resultado:</strong> 350000
+                                </p>
+                                <p
+                                    style="font-size: 18px; margin: 20px 0 0 0; line-height: 2;">
+                                    <strong style="color: #f78a42;">Paso
+                                        2:</strong> Se ejecuta la consulta
+                                    externa usando ese valor<br>
+                                    <code
+                                        style="background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 4px;">SELECT
+                                        * FROM productos WHERE precio >
+                                        350000</code>
+                                </p>
+                            </div>
+
+                            <div class="note-box" style="margin-top: 20px;">
+                                <h3 style="margin-top: 0;">💡 Ventaja</h3>
+                                <p style="font-size: 16px; margin: 10px 0 0 0;">
+                                    Las subconsultas permiten hacer en una sola
+                                    query
+                                    lo que normalmente requeriría dos queries
+                                    separadas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">Tipos de subconsultas</h3>
+                        <div class="two-columns" style="margin-top: 15px;">
+                            <div>
+                                <h4
+                                    style="color: var(--color-primary); margin-top: 0;">Escalar</h4>
+                                <p style="font-size: 16px; margin: 0;">Devuelve
+                                    un solo valor</p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">(<span class="code-tag">SELECT</span> <span class="code-tag">MAX</span>(precio) <span class="code-tag">FROM</span> productos)</span></code></pre>
+                                </div>
+                            </div>
+                            <div>
+                                <h4
+                                    style="color: var(--color-primary); margin-top: 0;">Lista</h4>
+                                <p style="font-size: 16px; margin: 0;">Devuelve
+                                    una columna de valores</p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">(<span class="code-tag">SELECT</span> id <span class="code-tag">FROM</span> clientes <span class="code-tag">WHERE</span> ciudad=<span class="code-value">'Santiago'</span>)</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">17</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 18: SUBCONSULTA EN WHERE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Subconsultas</div>
+                    <h1>Subconsultas en WHERE</h1>
+                </div>
+                <div class="content">
+                    <h2>El uso más común de subconsultas</h2>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejemplo 1: Productos más
+                            caros que el promedio</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Forma tradicional (2 queries)</span>
+<span class="code-line"><span class="code-comment">-- Query 1: Calcular promedio</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(precio) <span class="code-tag">FROM</span> productos;  <span class="code-comment">-- Resultado: 350000</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Query 2: Usar ese valor manualmente</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio <span class="code-tag">FROM</span> productos <span class="code-tag">WHERE</span> precio > 350000;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ========================================</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con subconsulta (1 sola query)</span></span>
+<span class="code-line"><span class="code-tag">SELECT</span> nombre, precio, stock</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> precio > (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(precio) <span class="code-tag">FROM</span> productos  <span class="code-comment">← Subconsulta</span></span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> precio <span class="code-tag">DESC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejemplo 2: Clientes que
+                            gastaron más que el promedio</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre,</span>
+<span class="code-line">    c.email,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(p.total)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> total_gastado</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> pedidos p <span class="code-tag">ON</span> c.id = p.cliente_id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.id, c.nombre, c.email</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">SUM</span>(p.total) > (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> <span class="code-tag">AVG</span>(total_cliente)  <span class="code-comment">← Subconsulta en HAVING</span></span>
+<span class="code-line">    <span class="code-tag">FROM</span> (</span>
+<span class="code-line">        <span class="code-tag">SELECT</span> <span class="code-tag">SUM</span>(total) <span class="code-tag">AS</span> total_cliente</span>
+<span class="code-line">        <span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line">        <span class="code-tag">GROUP BY</span> cliente_id</span>
+<span class="code-line">    ) <span class="code-tag">AS</span> totales</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> total_gastado <span class="code-tag">DESC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejemplo 3: Usando IN con
+                            subconsulta</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-comment">-- Pedidos de clientes de Santiago</span>
+<span class="code-line"><span class="code-tag">SELECT</span> id, cliente_id, total, fecha_pedido</span>
+<span class="code-line"><span class="code-tag">FROM</span> pedidos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> cliente_id <span class="code-tag">IN</span> (</span>
+<span class="code-line">    <span class="code-tag">SELECT</span> id                      <span class="code-comment">← Subconsulta devuelve lista</span></span>
+<span class="code-line">    <span class="code-tag">FROM</span> clientes </span>
+<span class="code-line">    <span class="code-tag">WHERE</span> ciudad = <span class="code-value">'Santiago'</span></span>
+<span class="code-line">);</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            La subconsulta en WHERE con operadores de
+                            comparación (>, <, =)
+                            debe devolver <strong>un solo valor</strong>. Si
+                            devuelve múltiples valores, usa IN, ANY o ALL.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">18</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 19: EJERCICIO 3 - SUBCONSULTAS -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Práctico 3</div>
+                    <h1>Practicando Subconsultas</h1>
+                </div>
+                <div class="content">
+                    <h2>Usa subconsultas para resolver problemas complejos</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">Objetivo del
+                            Ejercicio</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Escribir consultas SQL que usen subconsultas en
+                            WHERE para comparar con valores calculados
+                            dinámicamente.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 1: Clientes top
+                            (gastaron más que el promedio)</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Mostrar los clientes que
+                            han gastado MÁS que el gasto promedio de todos los
+                            clientes
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>nombre completo del cliente (nombre +
+                                apellido)</li>
+                            <li>email</li>
+                            <li>total gastado por ese cliente (suma de sus
+                                pedidos, redondeado)</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Ordenar:</strong> Por total gastado
+                            descendente
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Paso 1: Une <code>clientes</code> con
+                                <code>pedidos</code></li>
+                            <li>Paso 2: Agrupa por cliente y calcula
+                                <code>SUM(pedidos.total)</code></li>
+                            <li>Paso 3: En HAVING usa una subconsulta que
+                                calcule el promedio de gasto por cliente</li>
+                            <li>Subconsulta: Calcular el promedio del total
+                                gastado por cada cliente</li>
+                            <li>La subconsulta debe hacer GROUP BY cliente_id y
+                                luego AVG de esos totales</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Consulta 2: Productos del
+                            proveedor con más productos</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Mostrar todos los
+                            productos del proveedor que tiene la mayor cantidad
+                            de productos registrados
+                        </p>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>nombre del producto</li>
+                            <li>precio</li>
+                            <li>stock</li>
+                            <li>nombre del proveedor</li>
+                        </ul>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Pistas:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Paso 1: Necesitas saber cuál proveedor tiene más
+                                productos</li>
+                            <li>Paso 2: Usa una subconsulta que agrupe por
+                                proveedor_id y cuente productos</li>
+                            <li>Paso 3: Ordena por COUNT DESC y usa LIMIT 1 para
+                                obtener el ID del top proveedor</li>
+                            <li>Paso 4: En la query principal, filtra productos
+                                donde proveedor_id = (subconsulta)</li>
+                            <li>Une con proveedores para mostrar el nombre del
+                                proveedor</li>
+                        </ul>
+                        <div class="code-block"
+                            style="margin-top: 15px; background: #2d2d2d;">
+                            <pre><code class="code-line"><span class="code-comment">-- Estructura de ayuda:</span>
+<span class="code-line"><span class="code-tag">SELECT</span> p.nombre, p.precio, p.stock, prov.nombre</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos p</span>
+<span class="code-line"><span class="code-tag">JOIN</span> proveedores prov <span class="code-tag">ON</span> p.proveedor_id = prov.id</span>
+<span class="code-line"><span class="code-tag">WHERE</span> p.proveedor_id = (</span>
+<span class="code-line">    <span class="code-comment">-- Aquí va tu subconsulta</span></span>
+<span class="code-line">    <span class="code-comment">-- que encuentre el proveedor con más productos</span></span>
+<span class="code-line">);</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Recuerda</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            La subconsulta se ejecuta primero y devuelve un
+                            valor que se usa en la consulta principal.
+                            Piensa en dos pasos: 1) ¿Qué necesito calcular? 2)
+                            ¿Cómo uso ese cálculo?
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">19</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 20: CASE WHEN - SINTAXIS -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Lógica Condicional</div>
+                    <h1>CASE WHEN - Sintaxis</h1>
+                </div>
+                <div class="content">
+                    <h2>El IF/ELSE de SQL</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">¿Qué es CASE
+                            WHEN?</h3>
+                        <p
+                            style="color: white; font-size: 22px; line-height: 1.8; margin: 15px 0;">
+                            CASE WHEN es una estructura condicional en SQL
+                            similar a <strong>if/else</strong> en programación.
+                            Permite evaluar condiciones y devolver diferentes
+                            valores según el resultado.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Sintaxis
+                                Simple</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">CASE</span></span>
+<span class="code-line">    <span class="code-tag">WHEN</span> condicion1 <span class="code-tag">THEN</span> resultado1</span>
+<span class="code-line">    <span class="code-tag">WHEN</span> condicion2 <span class="code-tag">THEN</span> resultado2</span>
+<span class="code-line">    <span class="code-tag">WHEN</span> condicion3 <span class="code-tag">THEN</span> resultado3</span>
+<span class="code-line">    <span class="code-tag">ELSE</span> resultado_default</span>
+<span class="code-line"><span class="code-tag">END</span></span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Ejemplo
+                                básico</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    nombre,</span>
+<span class="code-line">    precio,</span>
+<span class="code-line">    <span class="code-tag">CASE</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> precio < 100000 </span>
+<span class="code-line">             <span class="code-tag">THEN</span> <span class="code-value">'Económico'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> precio < 500000 </span>
+<span class="code-line">             <span class="code-tag">THEN</span> <span class="code-value">'Medio'</span></span>
+<span class="code-line">        <span class="code-tag">ELSE</span> <span class="code-value">'Premium'</span></span>
+<span class="code-line">    <span class="code-tag">END</span> <span class="code-tag">AS</span> categoria_precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos;</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Equivalente
+                                en programación</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-comment"># Python</span>
+<span class="code-line"><span class="code-tag">if</span> precio < 100000:</span>
+<span class="code-line">    categoria = <span class="code-value">"Económico"</span></span>
+<span class="code-line"><span class="code-tag">elif</span> precio < 500000:</span>
+<span class="code-line">    categoria = <span class="code-value">"Medio"</span></span>
+<span class="code-line"><span class="code-tag">else</span>:</span>
+<span class="code-line">    categoria = <span class="code-value">"Premium"</span></span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Resultado
+                                del ejemplo</h3>
+                            <div
+                                style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                <table style="width: 100%; font-size: 16px;">
+                                    <thead>
+                                        <tr
+                                            style="background: var(--color-primary); color: white;">
+                                            <th
+                                                style="padding: 8px; text-align: left;">nombre</th>
+                                            <th
+                                                style="padding: 8px; text-align: right;">precio</th>
+                                            <th
+                                                style="padding: 8px; text-align: left;">categoria_precio</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr
+                                            style="border-bottom: 1px solid #ddd;">
+                                            <td style="padding: 8px;">Mouse
+                                                Logitech</td>
+                                            <td
+                                                style="padding: 8px; text-align: right;">25990</td>
+                                            <td
+                                                style="padding: 8px;">Económico</td>
+                                        </tr>
+                                        <tr
+                                            style="border-bottom: 1px solid #ddd;">
+                                            <td style="padding: 8px;">Monitor LG
+                                                27"</td>
+                                            <td
+                                                style="padding: 8px; text-align: right;">299990</td>
+                                            <td style="padding: 8px;">Medio</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px;">MacBook
+                                                Air M2</td>
+                                            <td
+                                                style="padding: 8px; text-align: right;">1299990</td>
+                                            <td
+                                                style="padding: 8px;">Premium</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 40px;">
+                        <h3 style="margin-top: 0;">⚠️ Puntos importantes</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            • Las condiciones se evalúan en orden (de arriba
+                            hacia abajo)<br>
+                            • La primera condición que sea verdadera determina
+                            el resultado<br>
+                            • ELSE es opcional, pero si no lo pones y ninguna
+                            condición se cumple, devuelve NULL<br>
+                            • No olvides el <strong>END</strong> al final del
+                            CASE
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">20</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 21: CASE WHEN PRÁCTICO -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Lógica Condicional</div>
+                    <h1>CASE WHEN - Ejemplos Prácticos</h1>
+                </div>
+                <div class="content">
+                    <h2>Aplicaciones reales en consultas</h2>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejemplo 1: Clasificar
+                            productos por precio</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    nombre,</span>
+<span class="code-line">    precio,</span>
+<span class="code-line">    stock,</span>
+<span class="code-line">    <span class="code-tag">CASE</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> precio < 50000 <span class="code-tag">THEN</span> <span class="code-value">'Muy Económico'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> precio < 200000 <span class="code-tag">THEN</span> <span class="code-value">'Económico'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> precio < 500000 <span class="code-tag">THEN</span> <span class="code-value">'Medio'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> precio < 1000000 <span class="code-tag">THEN</span> <span class="code-value">'Alto'</span></span>
+<span class="code-line">        <span class="code-tag">ELSE</span> <span class="code-value">'Premium'</span></span>
+<span class="code-line">    <span class="code-tag">END</span> <span class="code-tag">AS</span> rango_precio</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> precio;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejemplo 2: Clasificar stock
+                            (nivel de inventario)</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    nombre,</span>
+<span class="code-line">    stock,</span>
+<span class="code-line">    <span class="code-tag">CASE</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> stock = 0 <span class="code-tag">THEN</span> <span class="code-value">'AGOTADO'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> stock < 5 <span class="code-tag">THEN</span> <span class="code-value">'CRÍTICO'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> stock < 10 <span class="code-tag">THEN</span> <span class="code-value">'BAJO'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> stock < 20 <span class="code-tag">THEN</span> <span class="code-value">'NORMAL'</span></span>
+<span class="code-line">        <span class="code-tag">ELSE</span> <span class="code-value">'ALTO'</span></span>
+<span class="code-line">    <span class="code-tag">END</span> <span class="code-tag">AS</span> nivel_stock,</span>
+<span class="code-line">    <span class="code-tag">CASE</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> stock < 5 <span class="code-tag">THEN</span> <span class="code-value">'⚠️ REABASTECER URGENTE'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> stock < 10 <span class="code-tag">THEN</span> <span class="code-value">'⚡ Considerar reabastecimiento'</span></span>
+<span class="code-line">        <span class="code-tag">ELSE</span> <span class="code-value">'✓ Stock OK'</span></span>
+<span class="code-line">    <span class="code-tag">END</span> <span class="code-tag">AS</span> accion_requerida</span>
+<span class="code-line"><span class="code-tag">FROM</span> productos</span>
+<span class="code-line"><span class="code-tag">WHERE</span> activo = <span class="code-value">TRUE</span></span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> stock <span class="code-tag">ASC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Ejemplo 3: Clasificar
+                            clientes por total gastado</h3>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 15px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    c.nombre || <span class="code-value">' '</span> || c.apellido <span class="code-tag">AS</span> cliente,</span>
+<span class="code-line">    <span class="code-tag">COUNT</span>(p.id) <span class="code-tag">AS</span> pedidos,</span>
+<span class="code-line">    <span class="code-tag">SUM</span>(p.total)::<span class="code-tag">DECIMAL</span>(10,2) <span class="code-tag">AS</span> total_gastado,</span>
+<span class="code-line">    <span class="code-tag">CASE</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> <span class="code-tag">SUM</span>(p.total) >= 3000000 <span class="code-tag">THEN</span> <span class="code-value">'VIP Platinum'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> <span class="code-tag">SUM</span>(p.total) >= 1500000 <span class="code-tag">THEN</span> <span class="code-value">'VIP Gold'</span></span>
+<span class="code-line">        <span class="code-tag">WHEN</span> <span class="code-tag">SUM</span>(p.total) >= 500000 <span class="code-tag">THEN</span> <span class="code-value">'VIP Silver'</span></span>
+<span class="code-line">        <span class="code-tag">ELSE</span> <span class="code-value">'Regular'</span></span>
+<span class="code-line">    <span class="code-tag">END</span> <span class="code-tag">AS</span> categoria_cliente</span>
+<span class="code-line"><span class="code-tag">FROM</span> clientes c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> pedidos p <span class="code-tag">ON</span> c.id = p.cliente_id</span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.id, c.nombre, c.apellido</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> total_gastado <span class="code-tag">DESC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Casos de uso comunes</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            • Clasificar datos en categorías
+                            (bajo/medio/alto)<br>
+                            • Asignar etiquetas según condiciones<br>
+                            • Calcular valores diferentes según contexto<br>
+                            • Generar reportes con análisis automático
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">21</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 22: QUIZ 3 - CASE WHEN -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Evaluación</div>
+                    <h1>Pregunta 3</h1>
+                </div>
+                <div class="content">
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; min-height: 500px;">
+                        <div style="max-width: 900px; width: 100%;">
+
+                            <div class="card" style="padding: 40px;">
+                                <h2
+                                    style="color: var(--color-primary); font-size: 28px; margin-top: 0;">
+                                    ¿Qué pasa si en un CASE WHEN ninguna
+                                    condición se cumple y NO hay ELSE?
+                                </h2>
+
+                                <div style="margin-top: 40px;">
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, true, 'resp-q3')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>A)</strong>
+                                            Devuelve NULL</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #28a745; font-weight: bold;">✓
+                                            Correcto - Sin ELSE, devuelve
+                                            NULL</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q3')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>B)</strong>
+                                            Da error</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - No genera error</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q3')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>C)</strong>
+                                            Devuelve cadena vacía ''</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - Devuelve NULL, no texto
+                                            vacío</span>
+                                    </div>
+
+                                    <div class="card"
+                                        onclick="mostrarRespuesta(this, false, 'resp-q3')"
+                                        style="margin-bottom: 20px; padding: 20px; cursor: pointer; border: 3px solid #ddd; transition: all 0.3s;">
+                                        <p
+                                            style="font-size: 20px; margin: 0;"><strong>D)</strong>
+                                            Devuelve 0 (cero)</p>
+                                        <span class="indicador-oculto"
+                                            style="display: none; margin-top: 10px; color: #dc3545; font-weight: bold;">✗
+                                            Incorrecto - Devuelve NULL, no
+                                            cero</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="respuesta-oculta" id="resp-q3"
+                                style="margin-top: 30px;">
+                                <div class="success-box">
+                                    <h3 style="margin-top: 0;">Explicación</h3>
+                                    <p style="font-size: 18px; margin: 0;">
+                                        La respuesta correcta es <strong>A)
+                                            Devuelve NULL</strong>
+                                        <br><br>
+                                        <strong>¿Por qué?</strong><br>
+                                        • Cuando usas CASE WHEN sin ELSE, y
+                                        ninguna condición WHEN se cumple, SQL
+                                        devuelve NULL<br>
+                                        • Esto puede causar problemas
+                                        inesperados en reportes o cálculos<br>
+                                        • Es una buena práctica SIEMPRE incluir
+                                        ELSE para manejar casos no contemplados
+                                        <br><br>
+                                        <strong>Ejemplo:</strong><br>
+                                        <code
+                                            style="background: #2d2d2d; padding: 10px; display: block; border-radius: 4px; color: white; margin: 10px 0;">
+                                            SELECT precio,<br>
+                                            &nbsp;&nbsp;CASE<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;WHEN precio
+                                            > 1000000 THEN 'Premium'<br>
+                                            &nbsp;&nbsp;END AS categoria<br>
+                                            FROM productos WHERE precio =
+                                            50000;<br>
+                                            -- Resultado: categoria = NULL
+                                            (porque 50000 NO es > 1000000)
+                                        </code>
+                                        <br>
+                                        <strong>Mejor práctica:</strong><br>
+                                        Siempre incluye ELSE para definir un
+                                        valor por defecto:<br>
+                                        <code
+                                            style="background: #2d2d2d; padding: 10px; display: block; border-radius: 4px; color: white; margin: 10px 0;">
+                                            CASE<br>
+                                            &nbsp;&nbsp;WHEN precio > 1000000
+                                            THEN 'Premium'<br>
+                                            &nbsp;&nbsp;ELSE 'Regular' ← Evita
+                                            NULL<br>
+                                            END
+                                        </code>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">22</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 23: EJERCICIO INTEGRADOR -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Integrador</div>
+                    <h1>Reporte Completo de Ventas</h1>
+                </div>
+                <div class="content">
+                    <h2>Combina todo lo aprendido</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">Objetivo del
+                            Ejercicio</h3>
+                        <p
+                            style="color: white; font-size: 20px; line-height: 1.8; margin: 15px 0;">
+                            Crear un reporte completo de ventas que combine:
+                            JOIN, GROUP BY, HAVING, funciones de agregación,
+                            redondeo, y CASE WHEN para clasificar datos. Este
+                            ejercicio integra todos los conceptos de la clase.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">Reporte: Análisis de Ventas
+                            por Categoría</h3>
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Objetivo:</strong> Crear un reporte que
+                            muestre el desempeño de cada categoría de productos,
+                            incluyendo estadísticas de ventas y clasificación de
+                            rendimiento.
+                        </p>
+
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Columnas a mostrar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li><strong>categoria:</strong> Nombre de la
+                                categoría</li>
+                            <li><strong>total_productos:</strong> Cantidad de
+                                productos diferentes vendidos de esa
+                                categoría</li>
+                            <li><strong>unidades_vendidas:</strong> Suma total
+                                de unidades vendidas</li>
+                            <li><strong>total_ventas:</strong> Suma total de
+                                ventas en pesos (redondeado a 2 decimales)</li>
+                            <li><strong>precio_promedio:</strong> Precio
+                                promedio de venta (redondeado a 2
+                                decimales)</li>
+                            <li><strong>rendimiento:</strong> Clasificación
+                                usando CASE WHEN según total de ventas:
+                                <ul style="margin-top: 5px;">
+                                    <li>≥ 5.000.000 → 'Excelente'</li>
+                                    <li>≥ 2.000.000 → 'Muy Bueno'</li>
+                                    <li>≥ 1.000.000 → 'Bueno'</li>
+                                    <li>< 1.000.000 → 'Regular'</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Filtros:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>Solo categorías con más de 5 productos vendidos
+                                (usar HAVING)</li>
+                            <li>Solo pedidos con estado 'ENTREGADO'</li>
+                        </ul>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Ordenar:</strong> Por total de ventas
+                            descendente (las categorías con más ventas primero)
+                        </p>
+                    </div>
+
+                    <div class="note-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">💡 Pistas para resolver</h3>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>Tablas necesarias:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>categorias (nombre de la categoría)</li>
+                            <li>productos (relacionar categoría con
+                                productos)</li>
+                            <li>detalle_pedido (cantidad, precio_unitario,
+                                subtotal)</li>
+                            <li>pedidos (filtrar por estado)</li>
+                        </ul>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Funciones a usar:</strong>
+                        </p>
+                        <ul style="font-size: 16px; margin: 10px 0 0 20px;">
+                            <li>COUNT(DISTINCT productos.id) → Total productos
+                                diferentes</li>
+                            <li>SUM(detalle_pedido.cantidad) → Unidades
+                                vendidas</li>
+                            <li>SUM(detalle_pedido.subtotal) → Total ventas</li>
+                            <li>AVG(detalle_pedido.precio_unitario) → Precio
+                                promedio</li>
+                            <li>::DECIMAL(10,2) o ROUND(valor, 2) → Redondear
+                                decimales</li>
+                        </ul>
+
+                        <p style="font-size: 18px; margin: 15px 0;">
+                            <strong>Estructura sugerida:</strong>
+                        </p>
+                        <div class="code-block"
+                            style="background: #2d2d2d; margin-top: 10px;">
+                            <pre><code class="code-line"><span class="code-tag">SELECT</span> </span>
+<span class="code-line">    <span class="code-comment">-- columnas y agregaciones</span></span>
+<span class="code-line">    <span class="code-comment">-- CASE WHEN para clasificar</span></span>
+<span class="code-line"><span class="code-tag">FROM</span> categorias c</span>
+<span class="code-line"><span class="code-tag">JOIN</span> productos p <span class="code-tag">ON</span> ...</span>
+<span class="code-line"><span class="code-tag">JOIN</span> detalle_pedido dp <span class="code-tag">ON</span> ...</span>
+<span class="code-line"><span class="code-tag">JOIN</span> pedidos pe <span class="code-tag">ON</span> ...</span>
+<span class="code-line"><span class="code-tag">WHERE</span> pe.estado = <span class="code-value">'ENTREGADO'</span></span>
+<span class="code-line"><span class="code-tag">GROUP BY</span> c.nombre</span>
+<span class="code-line"><span class="code-tag">HAVING</span> <span class="code-tag">COUNT</span>(<span class="code-tag">DISTINCT</span> p.id) > 5</span>
+<span class="code-line"><span class="code-tag">ORDER BY</span> total_ventas <span class="code-tag">DESC</span>;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Desafío</h3>
+                        <p style="font-size: 18px; margin: 10px 0 0 0;">
+                            Este ejercicio combina <strong>todos los conceptos
+                                de la clase</strong>. Tómate tu tiempo
+                            para construir la consulta paso a paso: primero los
+                            JOIN, luego las agregaciones, después HAVING,
+                            y finalmente agrega el CASE WHEN.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">23</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 24: RESUMEN -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Resumen</div>
+                    <h1>Lo que aprendimos hoy</h1>
+                </div>
+                <div class="content">
+                    <h2>Conceptos clave de la clase</h2>
+
+                    <div class="two-columns" style="margin-top: 30px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">1.
+                                    Operadores Avanzados</h3>
+                                <ul
+                                    style="color: white; font-size: 18px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>IN:</strong> Buscar valores
+                                        exactos en una lista</li>
+                                    <li><strong>BETWEEN:</strong> Buscar en un
+                                        rango de valores</li>
+                                    <li><strong>LIKE/ILIKE:</strong> Búsqueda de
+                                        patrones en texto</li>
+                                    <li><strong>Wildcards:</strong> % (varios
+                                        caracteres) y _ (un carácter)</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">2.
+                                    Agregaciones Avanzadas</h3>
+                                <ul
+                                    style="color: white; font-size: 18px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>COUNT(*):</strong> Todas las
+                                        filas</li>
+                                    <li><strong>COUNT(columna):</strong> Valores
+                                        no NULL</li>
+                                    <li><strong>COUNT(DISTINCT):</strong>
+                                        Valores únicos</li>
+                                    <li><strong>Redondeo:</strong>
+                                        ::DECIMAL(10,2), ROUND()</li>
+                                    <li><strong>COALESCE:</strong> Reemplazar
+                                        NULL</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">3.
+                                    WHERE vs HAVING</h3>
+                                <ul
+                                    style="color: white; font-size: 18px; line-height: 1.8; margin: 10px 0;">
+                                    <li><strong>WHERE:</strong> Filtra filas
+                                        ANTES de agrupar</li>
+                                    <li><strong>HAVING:</strong> Filtra grupos
+                                        DESPUÉS de agrupar</li>
+                                    <li>HAVING puede usar funciones de
+                                        agregación</li>
+                                    <li>WHERE es más eficiente</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">4.
+                                    Subconsultas</h3>
+                                <ul
+                                    style="color: white; font-size: 18px; line-height: 1.8; margin: 10px 0;">
+                                    <li>Query dentro de otra query</li>
+                                    <li>Se ejecutan primero (de adentro hacia
+                                        afuera)</li>
+                                    <li><strong>En WHERE:</strong> Comparar con
+                                        valores calculados</li>
+                                    <li><strong>En SELECT:</strong> Calcular
+                                        valores por fila</li>
+                                    <li>Útiles para cálculos dinámicos</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">5. CASE
+                                    WHEN</h3>
+                                <ul
+                                    style="color: white; font-size: 18px; line-height: 1.8; margin: 10px 0;">
+                                    <li>El if/else de SQL</li>
+                                    <li>Permite lógica condicional en
+                                        queries</li>
+                                    <li>Evalúa condiciones en orden</li>
+                                    <li>ELSE es opcional (pero recomendado)</li>
+                                    <li>Sin ELSE devuelve NULL si nada
+                                        cumple</li>
+                                </ul>
+                            </div>
+
+                            <div class="success-box">
+                                <h3 style="margin-top: 0;">Orden de ejecución
+                                    SQL</h3>
+                                <p
+                                    style="font-size: 18px; margin: 10px 0 0 0; line-height: 1.8;">
+                                    FROM → JOIN → <strong>WHERE</strong> → GROUP
+                                    BY → <strong>HAVING</strong> → SELECT →
+                                    ORDER BY
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 40px;">
+                        <h3 style="color: white; margin-top: 0;">🎯 Ahora
+                            puedes:</h3>
+                        <div class="two-columns" style="margin-top: 15px;">
+                            <div>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 2; margin: 0;">
+                                    ✓ Filtrar datos con operadores avanzados<br>
+                                    ✓ Crear reportes con agregaciones
+                                    complejas<br>
+                                    ✓ Distinguir cuándo usar WHERE o HAVING
+                                </p>
+                            </div>
+                            <div>
+                                <p
+                                    style="color: white; font-size: 18px; line-height: 2; margin: 0;">
+                                    ✓ Usar subconsultas para cálculos
+                                    dinámicos<br>
+                                    ✓ Aplicar lógica condicional con CASE
+                                    WHEN<br>
+                                    ✓ Combinar múltiples conceptos en una query
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">24</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 25: CIERRE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Cierre</div>
+                    <h1>Próxima Clase</h1>
+                </div>
+                <div class="content">
+                    <div style="text-align: center; padding: 60px 0;">
+                        <h1
+                            style="font-size: 48px; margin-bottom: 40px; color: var(--color-primary);">
+                            ¡Excelente trabajo!
+                        </h1>
+
+                        <p
+                            style="font-size: 28px; color: var(--color-text-secondary); margin-bottom: 60px;">
+                            Has completado SQL Avanzado - Consultas y Joins II
+                        </p>
+
+                        <div class="success-box"
+                            style="margin-top: 50px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                            <h3 style="margin-top: 0; font-size: 24px;">📚 Para
+                                la próxima clase</h3>
+                            <p
+                                style="font-size: 20px; margin: 15px 0; line-height: 1.8;">
+                                <strong>Recomendación:</strong> Practica los
+                                ejercicios de hoy, especialmente el ejercicio
+                                integrador.
+                                Combinar WHERE, HAVING, subconsultas y CASE WHEN
+                                es fundamental para crear reportes
+                                profesionales.
+                            </p>
+                        </div>
+
+                        <div class="note-box"
+                            style="margin-top: 50px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                            <h3 style="margin-top: 0; font-size: 24px;">💡
+                                Recuerda</h3>
+                            <p style="font-size: 20px; margin: 15px 0;">
+                                La práctica hace al maestro. Mientras más
+                                queries escribas,
+                                más natural se volverá pensar en términos de
+                                SQL.
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 80px;">
+                            <p
+                                style="font-size: 32px; color: var(--color-primary); font-weight: bold;">
+                                ¡Nos vemos en la próxima clase!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">25</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+
+        <script src="./ddbb.js"></script>
+    </body>
+</html>
